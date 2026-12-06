@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a2e12">
+<title>Saoji Hotel – Menu</title>
+<style>
+:root{--brand:#7a2e12;--accent:#e8a317;--bg:#fff7ec;--card:#fff;--text:#2b1a10;--muted:#7d6a5c;--line:#f0e1cc;--green:#1f8f4d;--red:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Mangal",sans-serif;background:var(--bg);color:var(--text);padding-bottom:90px}
+header{background:var(--brand);color:#fff;padding:16px 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:22px;letter-spacing:1px;text-transform:uppercase}
+header p{font-size:12px;color:#f6d9a8;margin-top:2px}
+#badge{background:var(--accent);color:#3a1d00;font-weight:700;font-size:13px;padding:6px 12px;border-radius:20px;white-space:nowrap}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:1px solid var(--brand);background:#fff;color:var(--brand);font-size:14px;font-weight:600;padding:8px 14px;border-radius:20px}
+nav button.on{background:var(--brand);color:#fff}
+section{padding:16px 12px 0;scroll-margin-top:60px}
+section h2{font-size:18px;color:var(--brand);margin-bottom:10px}
+.item{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 3px rgba(90,40,10,.08)}
+.dot{flex:none;width:16px;height:16px;border:2px solid var(--green);border-radius:3px;display:grid;place-items:center;align-self:flex-start;margin-top:3px}
+.dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.dot.nv{border-color:var(--red)}.dot.nv::after{background:var(--red)}
+.info{flex:1;min-width:0}
+.info b{font-size:16px;display:block}
+.info .hi{display:block;font-size:13px;color:var(--brand);font-weight:500;margin-top:1px}
+.info small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.price{font-weight:700;margin-top:4px;font-size:15px}
+.price.na{color:var(--muted);font-weight:600;font-size:13px}
+.ctl{flex:none}
+.add{background:#fff;color:var(--green);border:1.5px solid var(--green);font-weight:700;font-size:14px;padding:8px 20px;border-radius:8px}
+.qty{display:flex;align-items:center;background:var(--green);border-radius:8px;color:#fff}
+.qty button{background:none;border:0;color:#fff;font-size:20px;font-weight:700;width:34px;height:34px}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--green);color:#fff;display:none;align-items:center;justify-content:space-between;padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.2);z-index:20}
+#bar.show{display:flex}
+#bar div{font-size:14px}
+#bar strong{font-size:18px;display:block}
+#bar button{background:#fff;color:var(--green);border:0;font-weight:700;font-size:15px;padding:11px 16px;border-radius:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="shop"></h1><p>Fresh · Tasty · Affordable</p></div>
+  <div id="badge" hidden></div>
+</header>
+<nav id="tabs"></nav>
+<main id="menu"></main>
+<footer>Prices in ₹ · Home-style food served fresh every day</footer>
+<div id="bar">
+  <div><span id="cnt"></span><strong id="tot"></strong></div>
+  <button id="wa">Order on WhatsApp</button>
+</div>
+
+<script>
+/* ============ EDIT HERE: SHOP SETTINGS & MENU ============ */
+const SHOP_NAME = "SAOJI HOTEL";
+const WHATSAPP_NUMBER = "919324495502"; // country code + number, no + or spaces
+
+// hi: Hindi name shown below the English name (leave "" to hide)
+// price: number in ₹. Use null if price is not decided (shows "Price on request").
+// veg: true = veg (green dot), false = non-veg (red dot)
+const MENU = {
+  "Thalis & Combos": [
+    { name: "Dal Rice",         hi: "दाल चावल", desc: "Home-style dal with steamed rice",             price: 50,  veg: true  },
+    { name: "Veg Thali",        hi: "व्हेज थाली", desc: "Seasonal sabzi, dal, rice and chapati",        price: 70,  veg: true  },
+    { name: "Egg Thali",        hi: "अंडा थाली", desc: "Egg curry with rice, chapati and dal",         price: 80,  veg: false },
+    { name: "Chicken Thali",    hi: "चिकन थाली", desc: "Chicken rasa with rice and chapati",           price: 90,  veg: false },
+    { name: "Fish Curry Thali", hi: "फिश करी थाली", desc: "Spicy fish curry with rice and chapati",       price: 130, veg: false },
+    { name: "Fish Fry Thali",   hi: "फिश फ्राई थाली", desc: "Crispy fried fish with rice and chapati",      price: 130, veg: false },
+    { name: "Fish Combo Thali", hi: "फिश कॉम्बो थाली", desc: "Fish fry and fish curry with rice, chapati",   price: 210, veg: false },
+    { name: "Mutton Thali",     hi: "मटन थाली", desc: "Mutton curry with rice and chapati",           price: 180, veg: false },
+    { name: "Bhurji Chapati",   hi: "भुर्जी चपाती", desc: "Egg bhurji served with chapati",               price: 80,  veg: false },
+    { name: "Bhurji Thali",     hi: "भुर्जी थाली", desc: "Egg bhurji with rice, dal and chapati",        price: 125, veg: false }
+  ],
+  "Sabzi & Non-Veg": [
+    { name: "Veg Bhaji",             hi: "व्हेज भाजी", desc: "Fresh homestyle vegetable bhaji",          price: 30,   veg: true  },
+    { name: "Eggs Curry",            hi: "अंडा करी", desc: "Boiled eggs in spicy gravy",               price: 55,   veg: false },
+    { name: "Egg Bhurji / Omelette", hi: "अंडा भुर्जी / ऑमलेट", desc: "Spiced scrambled eggs or masala omelette", price: 55,   veg: false },
+    { name: "Chicken Rasa",          hi: "चिकन रस्सा", desc: "Thin, spicy Saoji-style chicken gravy",    price: 65,   veg: false },
+    { name: "Chicken Shukha",        hi: "चिकन सुक्का", desc: "Dry-roasted spicy chicken",                price: 150,  veg: false },
+    { name: "Vajri",                 hi: "वजरी", desc: "Saoji-style spicy preparation",            price: 120,  veg: false },
+    { name: "Lasun Vajri",           hi: "लसूण वजरी", desc: "Vajri with a strong garlic tadka",         price: 140,  veg: false },
+    { name: "Fish Fry",              hi: "फिश फ्राई", desc: "Marinated fish, shallow fried",            price: null, veg: false },
+    { name: "Fish Gravy",            hi: "फिश ग्रेवी", desc: "Fish cooked in spicy gravy",               price: null, veg: false },
+    { name: "Mutton",                hi: "मटन", desc: "Spicy Saoji mutton curry",                 price: 150,  veg: false }
+  ]
+};
+/* ============ END OF EDITABLE SECTION ============ */
+
+const $ = id => document.getElementById(id);
+const cart = {}; // key -> qty
+const items = {}; // key -> item
+const rupee = n => "₹" + n;
+
+// Shop name and table number
+$("shop").textContent = SHOP_NAME;
+document.title = SHOP_NAME + " – Menu";
+let table = (new URLSearchParams(location.search).get("table") || "").trim().slice(0, 6);
+if (table) {
+  if (/^\d$/.test(table)) table = "0" + table;
+  $("badge").textContent = "Table " + table;
+  $("badge").hidden = false;
+}
+
+// Build menu
+const tabs = $("tabs"), menu = $("menu");
+Object.keys(MENU).forEach((cat, ci) => {
+  const id = "cat" + ci;
+  const b = document.createElement("button");
+  b.textContent = cat; b.dataset.t = id;
+  b.onclick = () => $(id).scrollIntoView({ behavior: "smooth" });
+  tabs.appendChild(b);
+
+  const sec = document.createElement("section");
+  sec.id = id;
+  sec.innerHTML = "<h2></h2>";
+  sec.firstChild.textContent = cat;
+  MENU[cat].forEach((it, ii) => {
+    const key = ci + "-" + ii;
+    items[key] = it;
+    const el = document.createElement("div");
+    el.className = "item";
+    const p = it.price == null
+      ? '<div class="price na">Price on request</div>'
+      : '<div class="price">' + rupee(it.price) + "</div>";
+    el.innerHTML = '<span class="dot' + (it.veg ? "" : " nv") + '"></span>' +
+      '<div class="info"><b></b><span class="hi"></span><small></small>' + p + "</div>" +
+      '<div class="ctl" data-k="' + key + '"></div>';
+    el.querySelector("b").textContent = it.name;
+    const hiEl = el.querySelector(".hi");
+    if (it.hi) hiEl.textContent = it.hi; else hiEl.remove();
+    el.querySelector("small").textContent = it.desc;
+    sec.appendChild(el);
+  });
+  menu.appendChild(sec);
+});
+
+function renderCtl(key) {
+  const c = document.querySelector('.ctl[data-k="' + key + '"]');
+  const q = cart[key] || 0;
+  c.innerHTML = q
+    ? '<div class="qty"><button data-d="-1">−</button><span>' + q + '</span><button data-d="1">+</button></div>'
+    : '<button class="add" data-d="1">ADD</button>';
+}
+Object.keys(items).forEach(renderCtl);
+
+menu.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-d]");
+  if (!btn) return;
+  const key = btn.closest(".ctl").dataset.k;
+  const q = Math.max(0, (cart[key] || 0) + Number(btn.dataset.d));
+  if (q) cart[key] = q; else delete cart[key];
+  renderCtl(key);
+  updateBar();
+});
+
+function updateBar() {
+  let n = 0, total = 0;
+  Object.keys(cart).forEach(k => { n += cart[k]; total += cart[k] * (items[k].price || 0); });
+  $("bar").classList.toggle("show", n > 0);
+  $("cnt").textContent = n + (n === 1 ? " item" : " items");
+  $("tot").textContent = rupee(total);
+}
+
+$("wa").onclick = () => {
+  let total = 0;
+  const lines = [SHOP_NAME + " – New Order"];
+  if (table) lines.push("Table: " + table);
+  Object.keys(cart).forEach(k => {
+    const it = items[k], q = cart[k];
+    if (it.price == null) {
+      lines.push(q + " x " + it.name + " – price to be confirmed");
+    } else {
+      const amt = q * it.price; total += amt;
+      lines.push(q + " x " + it.name + " – " + rupee(amt));
+    }
+  });
+  lines.push("Total: " + rupee(total));
+  window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+};
+
+// Highlight active tab while scrolling
+const secs = [...document.querySelectorAll("section")];
+function spy() {
+  let cur = secs[0].id;
+  secs.forEach(s => { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+  [...tabs.children].forEach(b => {
+    const on = b.dataset.t === cur;
+    b.classList.toggle("on", on);
+    if (on) b.scrollIntoView({ inline: "center", block: "nearest" });
+  });
+}
+addEventListener("scroll", spy, { passive: true });
+spy();
+</script>
+</body>
+</html>
