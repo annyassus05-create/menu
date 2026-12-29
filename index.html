@@ -1,64 +1,167 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang='en'>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saoji Hotel - Fresh, Tasty, Affordable</title>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Saoji Hotel | Homemade thali in Mumbra</title>
+<meta name='description' content='Homemade thali and Saoji-style dishes, cooked fresh every day. Order on WhatsApp.'>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Rozha+One&display=swap' rel='stylesheet'>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,'Times New Roman',serif;background:#1a0f0c;color:#f6ecdc;line-height:1.5}
-header{padding:48px 20px 36px;text-align:center;background:#7a1f16;border-bottom:6px solid #f2b632}
-header h1{font-size:clamp(2.4rem,9vw,4.5rem);letter-spacing:2px}
-header p{margin-top:8px;font-size:1.15rem;color:#f2b632}
-.btns{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:bold;text-decoration:none;font-family:Arial,sans-serif}
-.wa{background:#25d366;color:#0b2d17}
-.call{background:#f2b632;color:#2a1a00}
-main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
-h2{font-size:1.7rem;margin:34px 0 12px;color:#f2b632}
-.item{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px dotted #6b4a3a}
-.item span.n{flex:0 1 auto}
-.item span.d{flex:1;border-bottom:0}
-.item span.p{font-weight:bold;color:#f2b632;font-family:Arial,sans-serif}
-.note{font-size:.95rem;color:#c9b59c;margin-top:8px}
-.info{background:#2a1813;border-radius:8px;padding:18px;margin-top:10px}
-.info p{margin:6px 0}
-footer{text-align:center;padding:24px;color:#c9b59c;font-size:.9rem}
-a:focus-visible{outline:3px solid #fff}
+html{scroll-behavior:smooth}
+body{font-family:'Mukta',sans-serif;font-size:18px;line-height:1.5;background:#1d1410;color:#f5ead8;padding-bottom:110px}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.hero{padding:36px 0 32px;border-bottom:1px solid #3d2b21}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+@media(min-width:760px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+.brand{font-weight:800;font-size:1.1rem;color:#f2b01e}
+h1{font-family:'Rozha One',serif;font-weight:400;font-size:clamp(2.7rem,11vw,4.6rem);line-height:1.05;margin:6px 0 8px}
+.hi{font-size:1.45rem;color:#f2b01e;font-weight:600}
+.lead{max-width:30ch;margin-top:8px;color:#dccbb3}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 14px;border-radius:99px;background:#2b1e17;font-weight:600}
+.status i{width:10px;height:10px;border-radius:50%;background:#888}
+.status.open i{background:#4cc26b}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:800;text-decoration:none;border:0;font-family:inherit;font-size:1rem;cursor:pointer}
+.wa{background:#25d366;color:#08210f}
+.call{background:#f2b01e;color:#2a1a00}
+.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.qty button:focus-visible,.clear:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.thali{width:min(78vw,330px);aspect-ratio:1;border-radius:50%;margin:0 auto;position:relative;background:radial-gradient(circle at 35% 28%,#fdfdfd 0,#d5d9dc 45%,#9ea5aa 100%);box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 10px #c3c8cc,inset 0 0 0 12px #eef0f1}
+.thali span{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 5px #b9bfc4,inset 0 4px 10px rgba(0,0,0,.35)}
+.thali .rice{left:12%;top:30%;width:38%;height:38%;background:radial-gradient(circle at 40% 35%,#fff,#ece6d6)}
+.thali .dal{left:32%;top:8%;width:26%;height:26%;background:#e7a920}
+.thali .curry{right:8%;top:24%;width:28%;height:28%;background:#a8321c}
+.thali .sabzi{right:18%;bottom:10%;width:26%;height:26%;background:#4a7a3a}
+.thali .roti{left:24%;bottom:6%;width:28%;height:28%;background:radial-gradient(circle at 40% 40%,#ecc78a,#c9954a);box-shadow:0 3px 7px rgba(0,0,0,.35)}
+.menu{padding-top:36px;padding-bottom:20px}
+h2{font-family:'Rozha One',serif;font-weight:400;font-size:2.1rem}
+.sub{color:#dccbb3}
+.chips{display:flex;gap:8px;margin:16px 0 4px}
+.chip{border:1.5px solid #5a4030;background:none;color:inherit;padding:6px 18px;border-radius:99px;font:inherit;cursor:pointer}
+.chip[aria-pressed='true']{background:#f2b01e;color:#2a1a00;border-color:#f2b01e;font-weight:800}
+.group h3{font-size:1.25rem;color:#f2b01e;margin:28px 0 4px}
+.row{display:grid;grid-template-columns:auto 1fr auto 92px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #35261d}
+.dot{width:16px;height:16px;border:2px solid;border-radius:3px;display:grid;place-items:center}
+.dot::after{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.veg{color:#3fae5a}
+.nv{color:#e0503e}
+.price{font-weight:800}
+.ask{grid-column:3 / 5;text-align:right;color:#dccbb3;font-size:.95rem}
+.add{border:1.5px solid #f2b01e;background:none;color:#f2b01e;font:inherit;font-weight:800;padding:4px 0;border-radius:8px;cursor:pointer;width:100%}
+.qty{display:flex;align-items:center;justify-content:space-between;background:#f2b01e;color:#2a1a00;border-radius:8px;padding:2px 4px}
+.qty button{border:0;background:none;font:inherit;font-weight:800;font-size:1.2rem;width:28px;cursor:pointer;color:inherit}
+.info{display:grid;gap:24px;padding-top:28px;padding-bottom:24px;margin-top:20px;border-top:1px solid #3d2b21}
+@media(min-width:620px){.info{grid-template-columns:1fr 1fr}}
+.info h3{color:#f2b01e;margin-bottom:6px}
+.info a{font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#120c09;border-top:2px solid #f2b01e;padding:12px 16px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.tot{font-weight:800}
+.clear{background:none;border:0;color:#dccbb3;text-decoration:underline;font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<header>
-<h1>SAOJI HOTEL</h1>
-<p>Fresh, tasty, affordable. Home-style food served fresh every day.</p>
-<div class="btns">
-<a class="btn wa" href="https://wa.me/917218295505?text=Hello%20Saoji%20Hotel%2C%20I%20want%20to%20order">Order on WhatsApp</a>
-<a class="btn call" href="tel:+917218295505">Call 7218295505</a>
+<header class='hero'><div class='wrap'>
+<div>
+<p class='brand'>Saoji Hotel</p>
+<h1>Ghar jaisa khana.</h1>
+<p class='hi'>घर जैसा खाना, रोज़ ताज़ा</p>
+<p class='lead'>Simple homemade thalis, cooked fresh every day. Fresh, tasty, affordable.</p>
+<p id='status' class='status'><i></i><span></span></p>
+<div class='cta'><a id='callTop' class='btn call' href='#'>Call us</a><a id='waTop' class='btn wa' href='#'>WhatsApp us</a></div>
 </div>
-</header>
-<main>
-<h2>Thali</h2>
-<div id="thali"></div>
-<h2>Single items</h2>
-<div id="single"></div>
-<p class="note">Fish fry and fish gravy: ask for today's price.</p>
-<h2>Timings</h2>
-<div class="info">
-<p>Afternoon: 12:00 pm to 3:30 pm</p>
-<p>Evening: 7:00 pm to 12:00 midnight</p>
+<div class='thali' role='img' aria-label='A steel thali with rice, dal, curry, vegetables and roti'><span class='rice'></span><span class='dal'></span><span class='curry'></span><span class='sabzi'></span><span class='roti'></span></div>
+</div></header>
+<main class='wrap menu'>
+<h2>Menu</h2>
+<p class='sub'>Tap Add on what you like, then send your order on WhatsApp.</p>
+<div class='chips'>
+<button class='chip' data-f='all' aria-pressed='true'>All</button>
+<button class='chip' data-f='veg' aria-pressed='false'>Veg</button>
+<button class='chip' data-f='nv' aria-pressed='false'>Non-veg</button>
 </div>
-<h2>Find us</h2>
-<div class="info">
-<p>Shop No 2, Diva Agasan Road, near Global School, Ganesh Nagar, Thane, Maharashtra 400612</p>
-<p>Dine-in and takeaway</p>
-</div>
+<div id='list'></div>
 </main>
-<footer>Saoji Hotel, Mumbra. Phone 7218295505</footer>
+<footer><div class='wrap info'>
+<div><h3>Timings</h3><p>Afternoon: 12:00 pm to 3:30 pm</p><p>Evening: 7:00 pm to 12:00 midnight</p></div>
+<div><h3>Find us</h3><p id='addr'></p><p>Dine-in and takeaway</p><a id='map' href='#'>Open in Google Maps</a></div>
+</div></footer>
+<div id='bar' class='bar'></div>
 <script>
-var thali=[['Dal Rice',50],['Veg Thali',70],['Egg Thali',80],['Chicken Thali',90],['Fish Curry Thali',130],['Fish Fry Thali',130],['Fish Combo Thali',210],['Mutton Thali',180],['Bhurji Chapati',80],['Bhurji Thali',125],['Chicken Sukka Thali',220],['Kaleji Petha Thali',150]];
-var single=[['Veg Bhaji',30],['Eggs Cry',55],['Egg Bhurji or Omelette',55],['Chicken Rasa',65],['Chicken Shukha',150],['Vajri',120],['Lasun Vajri',140],['Mutton',150],['Kaleji Petha',120]];
-function draw(id,list){var h='';list.forEach(function(i){h+='<div class="item"><span class="n">'+i[0]+'</span><span class="d"></span><span class="p">₹'+i[1]+'</span></div>';});document.getElementById(id).innerHTML=h;}
-draw('thali',thali);draw('single',single);
+// Change the phone number or address here, nothing else needs editing.
+var CONFIG={phone:'917218295505',shown:'7218295505',address:'Shop No 2, Diva Agasan Road, near Global School, Ganesh Nagar, Thane, Maharashtra 400612'};
+// Each item: name, price (null = ask), 1 for veg or 0 for non-veg.
+var MENU=[
+{title:'Thali',items:[['Dal Rice',50,1],['Veg Thali',70,1],['Egg Thali',80,0],['Chicken Thali',90,0],['Fish Curry Thali',130,0],['Fish Fry Thali',130,0],['Fish Combo Thali',210,0],['Mutton Thali',180,0],['Bhurji Chapati',80,0],['Bhurji Thali',125,0],['Chicken Sukka Thali',220,0],['Kaleji Petha Thali',150,0]]},
+{title:'Single items',items:[['Veg Bhaji',30,1],['Eggs Cry',55,0],['Egg Bhurji or Omelette',55,0],['Chicken Rasa',65,0],['Chicken Shukha',150,0],['Vajri',120,0],['Lasun Vajri',140,0],['Mutton',150,0],['Kaleji Petha',120,0],['Fish Fry',null,0],['Fish Gravy',null,0]]}
+];
+var qty={},filter='all';
+function wa(msg){return 'https://wa.me/'+CONFIG.phone+'?text='+encodeURIComponent(msg)}
+function find(id){var p=id.split('-');return MENU[p[0]].items[p[1]]}
+function row(it,id){
+ var kind=it[2]?'veg':'nv',ctl;
+ if(it[1]===null){ctl=`<span class='ask'>Ask price</span>`}
+ else if(qty[id]){ctl=`<span class='qty'><button data-a='minus' data-id='${id}' aria-label='Remove one'>-</button><b>${qty[id]}</b><button data-a='plus' data-id='${id}' aria-label='Add one'>+</button></span>`}
+ else{ctl=`<button class='add' data-a='plus' data-id='${id}'>Add</button>`}
+ return `<div class='row'><span class='dot ${kind}' title='${it[2]?'Veg':'Non-veg'}'></span><span>${it[0]}</span><span class='price'>${it[1]===null?'':'₹'+it[1]}</span>${ctl}</div>`;
+}
+function draw(){
+ var html='';
+ MENU.forEach(function(g,gi){
+  var rows='';
+  g.items.forEach(function(it,ii){
+   if(filter==='veg'&&!it[2])return;
+   if(filter==='nv'&&it[2])return;
+   rows+=row(it,gi+'-'+ii);
+  });
+  if(rows)html+=`<div class='group'><h3>${g.title}</h3>${rows}</div>`;
+ });
+ document.getElementById('list').innerHTML=html;
+ bar();
+}
+function bar(){
+ var n=0,t=0,lines=[],b=document.getElementById('bar');
+ Object.keys(qty).forEach(function(id){
+  var q=qty[id];
+  if(q>0){var it=find(id);n+=q;t+=q*it[1];lines.push(q+' x '+it[0]+' = ₹'+(q*it[1]))}
+ });
+ if(!n){
+  b.innerHTML=`<a class='btn call' href='tel:+${CONFIG.phone}'>Call ${CONFIG.shown}</a><a class='btn wa' href='${wa('Hello Saoji Hotel, I want to order.')}'>WhatsApp us</a>`;
+  return;
+ }
+ var msg='Hello Saoji Hotel, I want to order:\n'+lines.join('\n')+'\nTotal: ₹'+t;
+ b.innerHTML=`<span class='tot'>${n} item${n>1?'s':''}, ₹${t}</span><a class='btn wa' href='${wa(msg)}'>Send order on WhatsApp</a><button class='clear' data-a='clear'>Clear</button>`;
+}
+function status(){
+ var d=new Date(),m=d.getHours()*60+d.getMinutes(),el=document.getElementById('status');
+ var open=(m>=720&&m<930)||m>=1140,txt;
+ if(open)txt='Open now';else if(m<720)txt='Closed now. Opens at 12:00 pm';else txt='Closed now. Opens at 7:00 pm';
+ el.className='status'+(open?' open':'');
+ el.querySelector('span').textContent=txt;
+}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-a],[data-f]');
+ if(!t)return;
+ if(t.dataset.f){
+  filter=t.dataset.f;
+  document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===filter)});
+  draw();
+  return;
+ }
+ var a=t.dataset.a,id=t.dataset.id;
+ if(a==='plus')qty[id]=(qty[id]||0)+1;
+ if(a==='minus')qty[id]=Math.max(0,(qty[id]||0)-1);
+ if(a==='clear')qty={};
+ draw();
+});
+document.getElementById('callTop').href='tel:+'+CONFIG.phone;
+document.getElementById('waTop').href=wa('Hello Saoji Hotel, I want to order.');
+document.getElementById('addr').textContent=CONFIG.address;
+document.getElementById('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CONFIG.address);
+status();
+draw();
 </script>
 </body>
 </html>
